@@ -1,0 +1,39 @@
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 2;
+}
+
+main {
+  flex-grow: 1;
+}
+
+/* Base Transition System */
+header, footer, section, .card, .glass-panel, input, textarea, button {
+  transition: background-color var(--transition-medium), 
+              border-color var(--transition-medium), 
+              color var(--transition-medium), 
+              box-shadow var(--transition-medium);
+}
+
+/* Accessibility - Focus rings for keyboard users */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent-secondary);
+  outline-offset: 4px;
+}
+
+/* Smooth Scrolling Anchor Tweaks */
+:target {
+  scroll-margin-top: 100px;
+}
+
+@media (max-width: 768px) {
+  :target {
+    scroll-margin-top: 80px;
+  }
+}
